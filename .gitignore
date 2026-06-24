@@ -38,3 +38,6 @@ screenshot
 .eslintcache
 
 build
+
+# Private keys - should never be committed
+server/src/service/login/tcb_custom_login_key*.json

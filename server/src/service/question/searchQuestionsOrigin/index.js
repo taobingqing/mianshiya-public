@@ -84,8 +84,10 @@ function getSearchConditions(params) {
     condition.userId = params.userId;
   }
   if (params.name) {
+    // Escape special regex characters to prevent ReDoS
+    const escapedName = params.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     condition.name = {
-      $regex: `.*${params.name}.*`,
+      $regex: escapedName,
       $options: 'i',
     };
   }

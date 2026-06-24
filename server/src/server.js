@@ -29,13 +29,20 @@ class CloudBaseRunServer {
     this.server.use(bodyParser.json({ limit: requestLimit }));
     this.server.set('x-powered-by', false);
     this.server.all('*', (req, res, next) => {
-      // google需要配置，否则报错cors error
-      res.setHeader('Access-Control-Allow-Credentials', 'true');
-      // 允许的地址 http://127.0.0.1:9000 这样的格式
-      res.setHeader('Access-Control-Allow-Origin', req.get('Origin'));
-      // 允许跨域请求的方法
-      res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS, DELETE, PUT');
-      // 允许跨域请求 header 携带哪些东西
+      // CORS: only allow trusted origins
+      const allowedOrigins = [
+        'https://www.mianshiya.com',
+        'https://mianshiya.com',
+      ];
+      if (process.env.NODE_ENV === 'local') {
+        allowedOrigins.push('http://localhost:8000', 'http://127.0.0.1:8000');
+      }
+      const origin = req.get('Origin');
+      if (allowedOrigins.includes(origin)) {
+        res.setHeader('Access-Control-Allow-Credentials', 'true');
+        res.setHeader('Access-Control-Allow-Origin', origin);
+      }
+      res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
       res.header(
         'Access-Control-Allow-Headers',
         'Origin, X-Requested-With, Content-Type, Accept, If-Modified-Since',
@@ -48,15 +55,16 @@ class CloudBaseRunServer {
         // store session存储实例，默认为一个新的 MemoryStore 实例。
         store: new RedisStore({ client: redisClient }), // 只需设置这个就可存储到redis
         name: 'session_id', // 默认connect.sid
-        secret: 'yupi996', // 设置签名秘钥  内容可以任意填写
+        secret: process.env.SESSION_SECRET || 'please-change-this-secret', // Use env variable in production
         resave: false, // 强制保存，如果session没有被修改也要重新保存,默认true(推荐false)
         saveUninitialized: true, // 如果原先没有session那么就设置，否则不设置(推荐true)
         rolling: true, // 每次请求更新有效时长
         cookie: {
           domain: '.mianshiya.com',
-          // 全局设置cookie,就是访问随便api就会设置cookie，也可以在登录的路由下单独设置
           maxAge: 1000 * 60 * 60 * 24 * 15, // 15 天后过期
-          httpOnly: true, // 是否允许客户端修改cookie,(默认true 不能被修改)
+          httpOnly: true,
+          secure: process.env.NODE_ENV !== 'local', // HTTPS only in production
+          sameSite: 'lax', // CSRF protection
         },
       }),
     );

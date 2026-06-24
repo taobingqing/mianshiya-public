@@ -32,7 +32,9 @@ exports.main = async (event, context) => {
     conditions._id = commentId;
   }
   if (content?.trim()) {
-    conditions.content = eval('/^.*' + content + '.*/i');
+    // Escape special regex characters to prevent ReDoS and injection
+    const escapedContent = content.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    conditions.content = new RegExp(`^.*${escapedContent}.*`, 'i');
   }
 
   // 查询总数

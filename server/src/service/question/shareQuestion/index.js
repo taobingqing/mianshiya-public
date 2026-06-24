@@ -1,4 +1,5 @@
 const app = require('../../../app');
+const { getLoginUser } = require('../../user/userService');
 
 const db = app.database();
 const _ = db.command;
@@ -14,6 +15,9 @@ exports.main = async (event, context) => {
   if (!questionId) {
     return;
   }
+
+  // Require authentication to prevent anonymous abuse
+  await getLoginUser(context);
 
   return await db
     .collection('question')
