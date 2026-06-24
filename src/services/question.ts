@@ -140,6 +140,7 @@ export function shareQuestion(questionId: string) {
     })
     .catch((e: any) => {
       console.error('shareQuestion error', e);
+      return false;
     });
 }
 

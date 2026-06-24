@@ -107,6 +107,7 @@ exports.main = async (event, context) => {
         return true;
       })
       .catch((e) => {
+        console.error('addUser error', e);
         return false;
       });
   } else {
@@ -127,6 +128,7 @@ exports.main = async (event, context) => {
         return true;
       })
       .catch((e) => {
+        console.error('updateUser error', e);
         return false;
       });
   }

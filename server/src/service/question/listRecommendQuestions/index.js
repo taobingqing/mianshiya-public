@@ -83,5 +83,9 @@ function getRandomList(size) {
       favourNum: -1,
     })
     .end()
-    .then(({ data }) => data);
+    .then(({ data }) => data)
+    .catch((e) => {
+      console.error('getRandomList error', e);
+      return [];
+    });
 }

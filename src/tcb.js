@@ -44,7 +44,10 @@ export async function tcbCustomLogin(captcha) {
       console.log('login', res);
       return res;
     })
-    .catch((err) => console.error(err));
+    .catch((err) => {
+      console.error('login error', err);
+      return undefined;
+    });
   if (data === 403) {
     console.error('访问太过频繁！');
     return loginState;

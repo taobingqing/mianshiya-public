@@ -176,7 +176,9 @@ exports.main = async (event, context) => {
         params: queryData,
       },
     })
-    .catch((e) => console.log(e));
+    .catch((e) => {
+      console.error('searchQuestions callFunction error', e);
+    });
 
   if (res?.result?.code !== 200) {
     throw new Error('res searchQuestions error', res);

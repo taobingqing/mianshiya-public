@@ -41,7 +41,7 @@ exports.main = async (event, context) => {
         content: mailContent ?? content,
       },
       context,
-    ).catch((e) => console.log('发送邮件失败', e));
+    ).catch((e) => console.error('发送邮件失败', e));
   }
 
   // 封装数据

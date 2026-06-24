@@ -13,7 +13,7 @@ const clearCache = () => {
           caches.delete(key);
         });
       })
-      .catch((e) => console.log(e));
+      .catch((e) => console.error('cache cleanup error', e));
   }
 }; // if pwa is true
 

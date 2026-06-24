@@ -43,6 +43,7 @@ exports.main = async (event, context) => {
     }
     await transaction.commit();
   } catch (e) {
+    console.error('thumbUpComment error', e);
     await transaction.rollback();
     count = 0;
   }

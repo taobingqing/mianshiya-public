@@ -26,7 +26,10 @@ export async function login(loginParams: LoginParamsType) {
       console.log('login', res);
       return res;
     })
-    .catch((err) => console.error(err));
+    .catch((err) => {
+      console.error('login error', err);
+      return undefined;
+    });
   if (!data) {
     return null;
   }

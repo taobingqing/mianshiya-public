@@ -15,6 +15,7 @@ exports.main = async (event, context) => {
       message: 'ok',
     };
   } catch (e) {
+    console.error('getCurrentUser error', e);
     return null;
   }
 };

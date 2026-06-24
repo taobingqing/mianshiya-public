@@ -66,7 +66,7 @@ const doAdd = async (index, id, params) => {
     })
     .catch((e) => {
       console.error('es add error', e);
-      return e.meta;
+      return e.meta ?? { statusCode: 500, body: null };
     });
   return {
     code: res.statusCode,
@@ -88,11 +88,11 @@ const doDelete = async (index, id) => {
     })
     .catch((e) => {
       console.error('es delete error', e);
-      return e.meta;
+      return e.meta ?? { statusCode: 500, body: {} };
     });
   return {
     code: res.statusCode,
-    body: res.body._id,
+    body: res.body?._id,
   };
 };
 
@@ -110,7 +110,7 @@ const doGet = async (index, id) => {
     })
     .catch((e) => {
       console.error('es get error', e);
-      return e.meta;
+      return e.meta ?? { statusCode: 500, body: null };
     });
   return {
     code: res.statusCode,
@@ -136,11 +136,11 @@ const doUpdate = async (index, id, params) => {
     })
     .catch((e) => {
       console.error('es update error', e);
-      return e.meta;
+      return e.meta ?? { statusCode: 500, body: {} };
     });
   return {
     code: res.statusCode,
-    body: res.body._id,
+    body: res.body?._id,
   };
 };
 
@@ -177,7 +177,7 @@ const doExists = async (index, id) => {
     })
     .catch((e) => {
       console.error('es exists error', e);
-      return e.meta;
+      return e.meta ?? { statusCode: 500, body: false };
     });
   return {
     code: res.statusCode,
